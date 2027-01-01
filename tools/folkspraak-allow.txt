@@ -1,0 +1,17 @@
+# Accepted words of `folk.py check (folkspraak-translator skill)` for Lang/folkspraak.json:
+# names, technical terms, and words built because the dictionary lacks them, with the reason.
+trout ulator ctrl shift enter inf solve
+# the same in German, Norwegian and Dutch
+integral procent radianen basis inversen multipel kubik hyperbolish trigonometrish derivat kommas reel
+# de Logarithmus, no logaritme, nl logaritme; de Potenz, no potens, nl macht; de Fakultät, no fakultet, nl faculteit
+logaritme potens fakultaet
+# de Gleichung, no likning, nl vergelijking; de Teiler, no deler, nl deler; de Rundung, no avrunding, nl afronding
+gliking deler runding
+# no minst, nl minst; no størst, nl grootst: from groet
+minst groetst
+# de unbekannt, no ukjent, nl onbekend; de Bereich, nl bereik
+unkend bereik
+# no flytte; zoome from zoom; nl waar, de wahr; de auslassen, nl weglaten
+flytte zoome waar utlaten
+# plural of kriterium
+kriteriumen

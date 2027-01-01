@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TroutUlator</AssemblyName>
+    <RootNamespace>TroutUlator.App</RootNamespace>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Lang/*.json" LogicalName="$(RootNamespace).Lang.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="TroutUlator.Tests" />
+    <AvaloniaResource Include="Views/Styles.axaml" />
+    <AvaloniaResource Include="Assets/app.ico" />
+    <AvaloniaResource Include="Assets/app-256.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TroutUlator.Core/TroutUlator.Core.csproj" />
+  </ItemGroup>
+</Project>

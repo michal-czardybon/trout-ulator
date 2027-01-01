@@ -1,0 +1,178 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="ChromeBrush" Color="#2B2D30" />
+          <SolidColorBrush x:Key="PanelBrush" Color="#232427" />
+          <SolidColorBrush x:Key="EditorBrush" Color="#1E1F22" />
+          <SolidColorBrush x:Key="BorderSubtleBrush" Color="#393B40" />
+          <SolidColorBrush x:Key="DimTextBrush" Color="#8B9098" />
+          <SolidColorBrush x:Key="AccentTextBrush" Color="#6CB6FF" />
+          <SolidColorBrush x:Key="ActiveItemBrush" Color="#2E436E" />
+          <SolidColorBrush x:Key="KeyBrush" Color="#2B2D30" />
+          <SolidColorBrush x:Key="DigitBrush" Color="#3A3D42" />
+          <SolidColorBrush x:Key="ErrorTextBrush" Color="#DE8580" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="ChromeBrush" Color="#F3F3F3" />
+          <SolidColorBrush x:Key="PanelBrush" Color="#F7F7F8" />
+          <SolidColorBrush x:Key="EditorBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="BorderSubtleBrush" Color="#DDDDE0" />
+          <SolidColorBrush x:Key="DimTextBrush" Color="#6E7781" />
+          <SolidColorBrush x:Key="AccentTextBrush" Color="#0969DA" />
+          <SolidColorBrush x:Key="ActiveItemBrush" Color="#D4E5FB" />
+          <SolidColorBrush x:Key="KeyBrush" Color="#F3F3F3" />
+          <SolidColorBrush x:Key="DigitBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ErrorTextBrush" Color="#C04A42" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Classic, always visible scrollbars (no overlay auto-hide). -->
+  <!-- Menus at the Windows standard size (Segoe UI 9 pt = 12 px); Fluent uses 14 px. -->
+  <Style Selector="Menu, ContextMenu, MenuItem">
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="MenuItem">
+    <Setter Property="Padding" Value="10,4" />
+  </Style>
+  <Style Selector="Menu > MenuItem">
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+
+  <!-- Tooltips stay on one line (paths); long text still fits on screen. -->
+  <Style Selector="ToolTip">
+    <Setter Property="MaxWidth" Value="1400" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <!-- Options of how a list is shown (OptionBar): small radio buttons, a circle before each word and a dot in the
+       chosen one, so one visibly excludes the others and the row is not taken for a second row of tabs (user's
+       request: the segments of a framed group were). The chosen word in the text's colour, the others dimmed. -->
+  <Style Selector="RadioButton.option">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Margin" Value="0,1,8,1" />
+    <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="4" Background="{TemplateBinding Background}">
+          <Panel Width="11" Height="11" VerticalAlignment="Center">
+            <Ellipse Name="Ring" StrokeThickness="1" Stroke="{DynamicResource DimTextBrush}" />
+            <Ellipse Name="Dot" Width="5" Height="5" IsVisible="False" Fill="{DynamicResource AccentTextBrush}" />
+          </Panel>
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                            Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.option:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option:pointerover /template/ Ellipse#Ring">
+    <Setter Property="Stroke" Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option:checked">
+    <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option:checked /template/ Ellipse#Ring">
+    <Setter Property="Stroke" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option:checked /template/ Ellipse#Dot">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <Style Selector="ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="False" />
+  </Style>
+  <!-- The keypad: functions as quiet as the panel, digits a little lighter, one key in the accent colour. -->
+  <Style Selector="Button.key">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource KeyBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="2" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.digit">
+    <Setter Property="Background" Value="{DynamicResource DigitBrush}" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style Selector="Button.operator">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+  </Style>
+  <Style Selector="Button.key:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+  </Style>
+  <Style Selector="Button.enter">
+    <Setter Property="Background" Value="{DynamicResource ActiveItemBrush}" />
+  </Style>
+  <Style Selector="Button.enter:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ActiveItemBrush}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
+  <!-- The question mark in a circle at the end of the menu bar. -->
+  <Style Selector="Button.help">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="8,0" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- A part of the history that can be clicked. -->
+  <Style Selector="Border.entry">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Padding" Value="4,1" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Border.entry:pointerover">
+    <Setter Property="Background" Value="{DynamicResource ChromeBrush}" />
+  </Style>
+
+  <!-- The line for formulas has no frame of its own: it is the last line of the console. -->
+  <Style Selector="TextBox.console">
+    <Setter Property="FontFamily" Value="Consolas, Menlo, DejaVu Sans Mono, monospace" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.console:focus /template/ Border#PART_BorderElement, TextBox.console:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <Style Selector="TextBlock.status">
+    <Setter Property="Margin" Value="10,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+</Styles>

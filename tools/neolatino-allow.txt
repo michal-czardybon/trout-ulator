@@ -1,0 +1,23 @@
+# Accepted words of `neo.py check (neolatino-translator skill)` for Lang/neolatino.json:
+# names, technical terms, and words built because the dictionary lacks them, with the reason.
+trout
+ulator
+ctrl
+shift
+enter
+ok
+integral
+inf
+solve
+# it radianti, es radianes; it fattoriale, es factorial (Latin ct kept); it logaritmo, es logaritmo
+radiantes
+factoriale
+logaritmo
+# it iperboliche, es hiperbólicas; it trigonometriche, es trigonométricas
+hiperbòlicas
+trigonomètricas
+# it arrotondamento, es redondeo; it per cento, es por ciento
+arrotondamènto
+percènto
+# it omettere, es omitir: Latin omittere
+omíttere

@@ -1,0 +1,34 @@
+# Accepted words of `isv.py check (isv-translator skill)` for Lang/isv.json:
+# names, technical terms, and words built because the dictionary lacks them, with the reason.
+Trout-ulator
+F
+Ctrl
+Shift
+# parts of formulas
+solve
+inf
+-inf
+f
+x
+b
+n
+e
+# mathematical terms of the same form in most Slavic languages
+Radiany
+radianov
+integral
+derivat
+konstanty
+faktorial
+hiperbolične
+trigonometrične
+dekadny
+diapazon
+# ru делитель, pl dzielnik, hr djelitelj; ru кратное, cs násobek, hr višekratnik
+dělitelj
+kratno
+# pl zaokrąglenie, ru округление, hr zaokruženje: from the dictionary's zaokrugljeny
+zaokrugljenje
+# adverbs, not adjectives
+[agreement] samo širinu
+[agreement] samo vysotu

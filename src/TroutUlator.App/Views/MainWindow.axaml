@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:TroutUlator.App.Views"
+        x:Class="TroutUlator.App.Views.MainWindow"
+        Title="Trout-ulator"
+        Icon="avares://TroutUlator/Assets/app.ico"
+        Width="480" Height="760" MinWidth="420" MinHeight="520"
+        Background="{DynamicResource ChromeBrush}">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Background="{DynamicResource ChromeBrush}">
+      <Button x:Name="HelpButton" Classes="help" DockPanel.Dock="Right" Content="?" />
+      <Menu x:Name="MainMenu" Background="{DynamicResource ChromeBrush}" />
+    </DockPanel>
+
+    <views:Keypad x:Name="Keys" DockPanel.Dock="Bottom" Margin="4,0,4,4" />
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="8,5,2,3">
+      <StackPanel Orientation="Horizontal">
+        <RadioButton x:Name="RadiansOption" Classes="option" Focusable="False" />
+        <RadioButton x:Name="DegreesOption" Classes="option" Focusable="False" />
+      </StackPanel>
+    </Border>
+
+    <Border x:Name="Console" Background="{DynamicResource EditorBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0">
+      <DockPanel>
+        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="10,8,10,6">
+          <StackPanel Spacing="3">
+            <DockPanel>
+              <TextBlock Text="&gt;" FontFamily="Consolas, Menlo, DejaVu Sans Mono, monospace" FontSize="20" Margin="0,0,8,0" VerticalAlignment="Center"
+                         Foreground="{DynamicResource AccentTextBrush}" />
+              <TextBox x:Name="Line" Classes="console" FontSize="20" MaxLength="20000" />
+            </DockPanel>
+            <TextBlock x:Name="Preview" Height="20" FontSize="14" Margin="19,0,0,0" TextTrimming="CharacterEllipsis"
+                       FontFamily="Consolas, Menlo, DejaVu Sans Mono, monospace" />
+          </StackPanel>
+        </Border>
+        <Panel>
+          <ScrollViewer x:Name="HistoryScroll" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="History" Margin="6,6,6,6" VerticalAlignment="Bottom" Spacing="8" />
+          </ScrollViewer>
+          <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="24"
+                     Foreground="{DynamicResource DimTextBrush}" IsHitTestVisible="False" />
+        </Panel>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</Window>

@@ -1,0 +1,4 @@
+* text=auto
+# A CR breaks the shebang
+*.sh text eol=lf
+*.bin binary
