@@ -14,10 +14,13 @@
 
     <views:Keypad x:Name="Keys" DockPanel.Dock="Bottom" Margin="4,0,4,4" />
     <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="8,5,2,3">
-      <StackPanel Orientation="Horizontal">
-        <RadioButton x:Name="RadiansOption" Classes="option" Focusable="False" />
-        <RadioButton x:Name="DegreesOption" Classes="option" Focusable="False" />
-      </StackPanel>
+      <DockPanel>
+        <Button x:Name="ClearButton" Classes="link" DockPanel.Dock="Right" />
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="RadiansOption" Classes="option" Focusable="False" />
+          <RadioButton x:Name="DegreesOption" Classes="option" Focusable="False" />
+        </StackPanel>
+      </DockPanel>
     </Border>
 
     <Border x:Name="Console" Background="{DynamicResource EditorBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0">

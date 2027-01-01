@@ -143,6 +143,25 @@ public class AppTests
     }
 
     [AvaloniaFact]
+    public void TheButtonAboveTheKeypadClearsTheHistory()
+    {
+        var w = Open();
+        Type(w, "a = 5");
+        Press(w, Key.Enter);
+        Type(w, "a + 1");
+        var history = w.FindControl<StackPanel>("History")!;
+        Assert.Single(history.Children);
+        var button = w.FindControl<Button>("ClearButton")!;
+        Assert.Equal(Loc.T("Menu.Edit.ClearHistory"), button.Content);
+        var at = button.TranslatePoint(new(button.Bounds.Width / 2, button.Bounds.Height / 2), w)!.Value;
+        w.MouseDown(at, MouseButton.Left);
+        w.MouseUp(at, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Empty(history.Children);
+        Assert.Equal("= 6", Preview(w)); // the line being written and the variables stay
+    }
+
+    [AvaloniaFact]
     public void TheNumericKeypadWritesAPointNotAComma()
     {
         var w = Open();

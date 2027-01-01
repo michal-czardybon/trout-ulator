@@ -145,6 +145,19 @@
     <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
 
+  <!-- A quiet command: only words, in the row above the keypad. -->
+  <Style Selector="Button.link">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="Margin" Value="0,0,2,0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
   <!-- A part of the history that can be clicked. -->
   <Style Selector="Border.entry">
     <Setter Property="Background" Value="Transparent" />

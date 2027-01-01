@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Trout-ulator
+GenericName=Calculator
+Comment=Scientific calculator with formulas, equations and charts
+Exec=@EXEC@
+Icon=trout-ulator
+Terminal=false
+Categories=Utility;Calculator;Science;Math;
+Keywords=calculator;math;function;equation;chart;
+StartupNotify=true

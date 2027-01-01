@@ -17,7 +17,20 @@ All the mathematics is in this program; no mathematical library is used.
 ## Running
 
 `build-and-run.bat` builds and starts it (needs the .NET 10 SDK or newer). On other systems:
-`dotnet run --project src/TroutUlator.App -c Release`. `publish.ps1` makes packages that need no .NET.
+`dotnet run --project src/TroutUlator.App -c Release`.
+
+## Installers
+
+Each needs the .NET SDK and PowerShell 7, and makes a program that needs no .NET; the version is in `Directory.Build.props`.
+
+| script | result |
+|---|---|
+| `build-installer.ps1` | Windows: `artifacts/installer/TroutUlator-<version>-setup.exe` (needs Inno Setup 7 or 6) |
+| `build-linux.ps1` | Linux: `artifacts/linux/TroutUlator-<version>-linux-x64.tar.gz`, with `install.sh`; `-Runtime linux-arm64` |
+| `build-macos.ps1` | macOS: `artifacts/macos/TroutUlator-<version>-osx-arm64.tar.gz`, not notarized; `-Runtime osx-x64` |
+
+The Windows files are signed when a code-signing certificate is in the user's store, otherwise the script says why not. `-Sign` makes
+signing required (for releases), `-NoSign` never signs, `-CertThumbprint` chooses among several certificates.
 
 ## Keys
 
@@ -27,7 +40,7 @@ All the mathematics is in this program; no mathematical library is used.
 | ↑ / ↓ | previous / next line |
 | Esc | clear the line |
 | Ctrl+C (nothing selected), Ctrl+Shift+C | copy the last result |
-| Ctrl+L | clear the history |
+| Ctrl+L, the button above the keypad | clear the history |
 | PgUp / PgDn | scroll the history |
 | F1, (?) in the corner | everything that can be typed |
 | F4 | chart |

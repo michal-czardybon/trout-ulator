@@ -53,6 +53,7 @@ public partial class MainWindow : Window
             }
             Line.Focus();
         };
+        ClearButton.Click += (_, _) => ClearHistory();
         HelpButton.Click += (_, _) => _ = Dialogs.Functions(this);
         Line.TextChanged += (_, _) =>
         {
@@ -75,6 +76,8 @@ public partial class MainWindow : Window
     private void BuildTexts()
     {
         BuildMenu();
+        ClearButton.Content = Loc.T("Menu.Edit.ClearHistory");
+        ToolTip.SetTip(ClearButton, "Ctrl+L");
         ToolTip.SetTip(HelpButton, Loc.T("Menu.Help.Functions") + " (F1)");
         RadiansOption.Content = Loc.T("Calc.Radians");
         DegreesOption.Content = Loc.T("Calc.Degrees");

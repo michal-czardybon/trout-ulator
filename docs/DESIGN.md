@@ -55,3 +55,7 @@ The requirements are in `trout-ulator.md`. Here is what was decided on the way, 
 ## Limits
 - No complex numbers, matrices, systems of equations or units. No installer.
 - Tried on Windows only.
+
+## Packages
+- As in Eel-ditor: an Inno Setup installer for Windows (for one user, no administrator), archives with `install.sh` and an `.app` for the
+  others. Each script builds in a folder of its own (`artifacts/build/<system>`), so they can run at the same time.
