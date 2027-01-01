@@ -35,3 +35,7 @@ All the mathematics is in this program; no mathematical library is used.
 A click on a line or a result of the history writes it at the cursor. An operator at the beginning of a line goes on with `ans`.
 
 In the chart: arrows move, + and − zoom, Home goes back; Ctrl+wheel changes only the width, Shift+wheel only the height.
+
+## License
+
+Copyright (C) Michał Czardybon. Trout-ulator is licensed under the GNU General Public License, version 3 only. See [LICENSE](LICENSE).

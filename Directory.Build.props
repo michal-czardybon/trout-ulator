@@ -11,6 +11,7 @@
     <Product>Trout-ulator</Product>
     <Version>0.1.0</Version>
     <Copyright>© Michał Czardybon</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <!-- Build output next to src, as in Eel-ditor: bin\<Project>, obj\<Project>. -->
     <BaseOutputPath Condition="'$(ArtifactsPath)' == ''">$(MSBuildThisFileDirectory)bin\$(MSBuildProjectName)\</BaseOutputPath>
     <BaseIntermediateOutputPath Condition="'$(ArtifactsPath)' == ''">$(MSBuildThisFileDirectory)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
